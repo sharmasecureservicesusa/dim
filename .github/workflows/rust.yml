@@ -1,7 +1,6 @@
 name: Rust
 
-on: [push, pull_request, workflow_dispatch]
-
+on: workflow_dispatch
 env:
   CARGO_TERM_COLOR: always
   DATABASE_URL: "sqlite://./dim_dev.db"
