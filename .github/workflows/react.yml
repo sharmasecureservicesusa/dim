@@ -1,16 +1,6 @@
 name: React
 
-on:
-  workflow_dispatch:
-  push:
-    paths:
-    - "ui/**"
-  pull_request:
-    paths:
-    - "ui/**"
-    branches:
-    - master
-
+on: workflow_dispatch
 defaults:
   run:
     working-directory: ui
