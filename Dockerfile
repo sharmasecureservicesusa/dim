@@ -1,4 +1,4 @@
-FROM node:bullseye AS web
+FROM node:18-bullseye AS web
 WORKDIR /ui
 COPY ui/package*.json ./
 RUN yarn install
@@ -9,29 +9,30 @@ RUN yarn run build
 FROM debian:bullseye AS ffmpeg
 ARG DEBIAN_FRONTEND=noninteractive
 WORKDIR /static
+ARG TARGETPLATFORM
+RUN echo ${TARGETPLATFORM}
+RUN apt update && \
+    apt install -y --no-install-recommends wget unzip tar ca-certificates xz-utils
 
-ARG TARGETARCH=amd64
-RUN if [ "$TARGETARCH" = "amd64" ]; then \
-    apt-get update && \
-    apt-get install -y wget unzip && \
+RUN if [ "${TARGETPLATFORM}" = "linux/amd64" ]; then \
     wget https://github.com/Dusk-Labs/ffmpeg-static/releases/download/ffmpeg-all-0.0.1/ffmpeg && \
     wget https://github.com/Dusk-Labs/ffmpeg-static/releases/download/ffmpeg-all-0.0.1/ffprobe && \
     ls -la . && \
     pwd \
     ; fi
-RUN if [ "$TARGETARCH" = "arm64" ]; then \
-    apt-get update && \
-    apt-get install -y wget tar xz-utils && \
+    
+RUN if [ "${TARGETPLATFORM}" = "linux/arm64" ]; then \
     wget https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-arm64-static.tar.xz && \
     tar --strip-components 1 -xf ffmpeg-release-arm64-static.tar.xz \
     ; fi
-RUN if [ "$TARGETARCH" = "arm" ]; then \
-    apt-get update && \
-    apt-get install -y wget tar xz-utils && \
+    
+RUN if [ "${TARGETPLATFORM}" = "linux/arm/v7" ]; then \
     wget https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-armhf-static.tar.xz && \
     tar --strip-components 1 -xf ffmpeg-release-armhf-static.tar.xz \
     ; fi
+    
 RUN chmod +x /static/ffmpeg && chmod +x /static/ffprobe
+
 
 FROM rust:bullseye AS dim
 ARG DEBIAN_FRONTEND=noninteractive

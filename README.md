@@ -1,7 +1,7 @@
 <h1 align="center">Dim</h1>
 
 ![Dashboard](docs/design/dashboard.jpg)
-[![Discord](https://img.shields.io/discord/834495310332035123)](http://discord.gg/YJCrFTykQ4)
+[![Discord](https://img.shields.io/discord/834495310332035123)](https://discord.gg/gBPyQ7NVah)
 
 Dim is a self-hosted media manager. With minimal setup, Dim will organize and beautify your media collections, letting you access and play them anytime from anywhere.
 
@@ -36,6 +36,7 @@ This name "media" is arbitrary and you can choose whatever you like.
 ```
 docker run -d -p 8000:8000/tcp -v $HOME/.config/dim:/opt/dim/config -v /media:/media:ro ghcr.io/dusk-labs/dim:dev
 ```
+Mutiarch image resides at `ghcr.io/dusk-labs/dim:master`
 
 To use hardware acceleration, mount the relevant device:
 
@@ -83,7 +84,7 @@ cargo run --release
 
 ## License
 
-Dim is licensed under the GPLv2 license ([LICENSE.md](LICENSE.md) or http://opensource.org/licenses/GPL-2.0)
+Dim is licensed under the AGPLv3 license (see [LICENSE.md](LICENSE.md) or https://opensource.org/licenses/AGPL-3.0)
 
 ## Screenshots
 
